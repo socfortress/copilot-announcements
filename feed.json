@@ -2,6 +2,17 @@
   "version": 1,
   "announcements": [
     {
+      "id": "2026-12-copilot-v0.2.06",
+      "category": "release",
+      "title": "CoPilot v0.2.06: set asset criticality without going agent by agent",
+      "summary": "Agents tagged with the software they run, criticality rules that go by those tags, editing many agents at once, and vulnerabilities filtered by tag.",
+      "body_markdown": "**CoPilot v0.2.06** helps you fill in asset criticality. New agents arrive as **Not set**: CoPilot can now see what they run and set their criticality by rule, and you can edit many agents at once.\n\n- **Automatic tags**: every 30 minutes, CoPilot tags each agent with the software it runs, from Wazuh's inventory: `domain-controller`, `database=PostgreSQL`, `web-server=IIS`, `public-ip` and more. Each tag says what it was found by. Needs Wazuh 4.13 or later.\n- **Criticality rules**: admins switch them on under **Endpoints → Criticality Rules**. Domain controllers, internet-facing servers and database servers get Critical, web and application servers High. You see which agents change level before anything is saved, and a level set by hand always stays.\n- **Edit many agents at once**: select agents on **Endpoints → Agents**, then set their criticality, role, owner or business unit, or add and remove services and tags. A review shows what will change before anything is saved.\n- **Vulnerabilities by tag**: filter **Exposure → Vulnerabilities** and the CSV reports by tag, such as every `database` server. Reports list each agent's tags, so turn **Include Tags** off for one you hand to a customer.\n- **Talon**: turning automation or files off now also cancels a file still being collected, and a file that's no longer on the host doesn't use up the alert's one file.\n\nThe two database migrations only add tables, and the criticality rules come switched off. Upgrading from v0.2.04 or earlier? Read the release notes first: you need the new `upgrade.sh`.\n\n[Automatic tags](https://docs.socfortress.co/user/ui/agents#see-what-an-agent-runs-automatic-tags) · [Criticality rules](https://docs.socfortress.co/user/ui/agents#set-the-criticality-by-rule) · [Editing many agents](https://docs.socfortress.co/user/ui/agents#edit-many-agents-at-once)",
+      "cta": { "label": "Read the release notes", "url": "https://github.com/socfortress/CoPilot/releases/tag/v0.2.06" },
+      "published_at": "2026-12-09T17:20:00Z",
+      "expires_at": "2027-01-09T15:00:00Z",
+      "max_version": "0.2.06"
+    },
+    {
       "id": "2026-11-socfortress-talon",
       "category": "product",
       "title": "Meet the new Talon: an AI SOC analyst that investigates every alert and looks after your SIEM",

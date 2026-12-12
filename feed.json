@@ -2,6 +2,17 @@
   "version": 1,
   "announcements": [
     {
+      "id": "2026-12-copilot-v0.2.07",
+      "category": "release",
+      "title": "CoPilot v0.2.07: response playbooks and a correlation engine",
+      "summary": "Response playbooks you run from an alert, a correlation engine that links alerts into scored incidents, agents described from a spreadsheet, and one Sysmon install folder for every customer.",
+      "body_markdown": "**CoPilot v0.2.07** brings response playbooks and a correlation engine.\n\n- **Playbooks**: under **Respond → Playbooks**, connect CoPilot's blocks for lookups, enrichment, triage, notifications and containment, and run the playbook from an alert with **Run playbook**. 84 starter templates come with it. Quarantines, commands and other endpoint changes wait for an admin or a responder to approve them.\n- **Correlation engine**: every hour, it links each customer's alerts into incidents scored from 0 to 100, with the reasons, and runs follow-up searches around the ones worth a look. Each alert's new **Correlation** tab shows its incident. It stays off until you set `CORRELATION_ENGINE_ENABLED=true`, because it searches the Wazuh indexer every hour.\n- **Import and export agents**: on **Endpoints → Agents**, **Import** sets criticality, role, services, owner, business unit and tags from a CSV, such as one your customer filled in, and shows what will change before anything is saved. **Export** downloads the list as a CSV that you can import again.\n- **Sysmon install folder**: if your Windows installer uses one folder for every customer, set it once in `SYSMON_INSTALL_DIR_NAME`, or per customer on the Sysmon Config page. New configurations use it instead of the customer code.\n- **Also**: you can mark a single UBA opening as a false positive without suppressing the entity's rules, and **Enter** sends a message in Talon chat (**Shift+Enter** starts a new line).\n\nFive database migrations run on upgrade: four add the playbook tables, and one moves the noise statistics' install folder into a table of its own. Keep the backup: v0.2.06 doesn't start on the upgraded database. Upgrading from v0.2.04 or earlier? Read the release notes first: you need the new `upgrade.sh`.\n\n[Correlation engine](https://docs.socfortress.co/power-features/correlation-engine) · [Import an asset list](https://docs.socfortress.co/user/ui/agents#import-an-asset-list) · [Sysmon install folder](https://docs.socfortress.co/user/ui/agents-sysmon-config#the-customer%E2%80%99s-install-folder)",
+      "cta": { "label": "Read the release notes", "url": "https://github.com/socfortress/CoPilot/releases/tag/v0.2.07" },
+      "published_at": "2026-12-12T16:25:00Z",
+      "expires_at": "2027-01-12T16:25:00Z",
+      "max_version": "0.2.07"
+    },
+    {
       "id": "2026-12-copilot-v0.2.06",
       "category": "release",
       "title": "CoPilot v0.2.06: set asset criticality without going agent by agent",

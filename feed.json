@@ -2,6 +2,18 @@
   "version": 1,
   "announcements": [
     {
+      "id": "2026-12-copilot-v0.2.08",
+      "category": "release",
+      "title": "CoPilot v0.2.08: external attack surface scanning and Wazuh rule packs",
+      "summary": "See which of your customers' systems can be reached from the internet, review and deploy SOCFortress's Wazuh rules from CoPilot, and collect incidents from Acronis Cyber Protect Cloud.",
+      "body_markdown": "**CoPilot v0.2.08** lets you look at your customers from the outside, and keep SOCFortress's Wazuh rules current on your manager.\n\n- **Attack surface scanning**: from a customer's domains, host names and address ranges, CoPilot finds more names in public sources, scans the addresses with Nmap every night, and checks the websites and certificates behind them. **Exposure → Attack Surface** lists what shouldn't be reachable, such as Remote Desktop, databases or Docker's API, and what changed since the night before. No licence or add-on is needed.\n- **Nothing is scanned until you set it up**: run the new `copilot-easm` container on a host of its own, never on the SOC server. Then an admin enters the customer's domains and addresses, confirms that the customer approved the scanning, and switches it on.\n- **Wazuh rule packs**: SOCFortress now publishes its Wazuh rules and decoders as signed releases. Under **Detections → Wazuh Rules → SOCFortress packs**, admins see which packs are out of date or missing on the Wazuh manager, review every change before deploying it, and can roll a deploy back. Files that were changed on your manager are never replaced.\n- **Acronis Cyber Protect Cloud**: a new integration collects a customer's EDR incidents and security alerts, adds a Grafana dashboard, and can raise CoPilot alerts for new incidents and for protection that stops working. It needs the `copilot-acronis-module` container, which isn't in the default compose file.\n\nFour database migrations run on upgrade, and they only add tables. Keep the backup: v0.2.07 doesn't start on the upgraded database. Upgrading from v0.2.04 or earlier? Read the release notes first: you need the new `upgrade.sh`.\n\n[Attack surface scanning](https://docs.socfortress.co/power-features/attack-surface) · [Wazuh rule packs](https://docs.socfortress.co/power-features/wazuh-rule-packs) · [Acronis](https://docs.socfortress.co/integrations/acronis)",
+      "cta": { "label": "Read the release notes", "url": "https://github.com/socfortress/CoPilot/releases/tag/v0.2.08" },
+      "published_at": "2026-12-23T18:10:00Z",
+      "expires_at": "2027-01-23T18:10:00Z",
+      "popup": true,
+      "max_version": "0.2.08"
+    },
+    {
       "id": "2026-12-copilot-v0.2.07",
       "category": "release",
       "title": "CoPilot v0.2.07: response playbooks and a correlation engine",

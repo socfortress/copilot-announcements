@@ -2,6 +2,17 @@
   "version": 1,
   "announcements": [
     {
+      "id": "2026-12-copilot-v0.2.09",
+      "category": "release",
+      "title": "CoPilot v0.2.09: see the agent behind an open port, and hear about new exposures",
+      "summary": "Attack surface scanning now knows your Wazuh agents and can notify your SOC, and Acronis alerts show the process, file and hashes behind an incident.",
+      "body_markdown": "**CoPilot v0.2.09** links what the internet can reach to the servers you already monitor.\n\n- **The agent behind an open port**: **Exposure → Attack Surface** now names the Wazuh agent that answers on a port, wherever CoPilot can tell. When it isn't sure, it makes a suggestion for you to confirm or correct. Filter the **Services** list by **No agent known** to look for servers nobody monitors.\n- **Exposed agents stand out**: CoPilot tags them `internet-exposed`, and an agent's page lists the ports it is reached on. If the criticality rule **Internet-facing servers** is on, it makes these servers Critical, so their open alerts can rise one step in priority. A level set by hand stays.\n- **Notifications**: your SOC can get a message when a scan finds new services or new exposures. Nothing is sent until an admin adds a route under **Platform → Internal Routes**.\n- **Acronis alerts show what happened**: the alert of an EDR incident now has the process and its command line, the file, the hashes and the blocked URL. For this, also pull the new `copilot-acronis-module` image.\n\nAll but the Acronis change need attack surface scanning, which stays off until an admin sets it up.\n\nTwo database migrations run on upgrade, and nothing you have stored changes. Keep the backup: v0.2.08 doesn't start on the upgraded database. Upgrading from v0.2.04 or earlier? Read the release notes first: you need the new `upgrade.sh`.\n\n[Attack surface scanning](https://docs.socfortress.co/power-features/attack-surface) · [Criticality rules](https://docs.socfortress.co/user/ui/agents#set-the-criticality-by-rule) · [Acronis](https://docs.socfortress.co/integrations/acronis)",
+      "cta": { "label": "Read the release notes", "url": "https://github.com/socfortress/CoPilot/releases/tag/v0.2.09" },
+      "published_at": "2026-12-24T18:56:00Z",
+      "expires_at": "2027-01-24T18:56:00Z",
+      "max_version": "0.2.09"
+    },
+    {
       "id": "2026-12-copilot-v0.2.08",
       "category": "release",
       "title": "CoPilot v0.2.08: external attack surface scanning and Wazuh rule packs",
